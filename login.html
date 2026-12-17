@@ -1,0 +1,348 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="referrer" content="no-referrer">
+  <meta name="robots" content="noindex, nofollow">
+  <title>Entrar</title>
+  <style>
+    :root {
+      --bg: #f4f5f7;
+      --card: #ffffff;
+      --text: #14171f;
+      --muted: #5c6370;
+      --border: #d5d9e0;
+      --accent: #2f5bea;
+      --accent-hover: #2448c4;
+      --accent-text: #ffffff;
+      --error: #c62828;
+      --error-bg: #fdecea;
+      --focus: rgba(47, 91, 234, .35);
+    }
+    @media (prefers-color-scheme: dark) {
+      :root {
+        --bg: #0f1115;
+        --card: #181b22;
+        --text: #eceef2;
+        --muted: #9aa1ad;
+        --border: #2c313b;
+        --accent: #6c8cff;
+        --accent-hover: #88a2ff;
+        --accent-text: #0f1115;
+        --error: #ff8a80;
+        --error-bg: #3a1c1a;
+        --focus: rgba(108, 140, 255, .4);
+      }
+    }
+
+    * { box-sizing: border-box; }
+
+    html, body { height: 100%; }
+
+    body {
+      margin: 0;
+      display: grid;
+      place-items: center;
+      padding: 24px;
+      background: var(--bg);
+      color: var(--text);
+      font: 16px/1.5 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+    }
+
+    .card {
+      width: 100%;
+      max-width: 400px;
+      padding: 40px 32px 32px;
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      box-shadow: 0 8px 30px rgba(0, 0, 0, .06);
+    }
+
+    .logo {
+      width: 44px;
+      height: 44px;
+      margin-bottom: 20px;
+      display: grid;
+      place-items: center;
+      border-radius: 10px;
+      background: var(--accent);
+      color: var(--accent-text);
+    }
+
+    h1 {
+      margin: 0 0 4px;
+      font-size: 1.5rem;
+      line-height: 1.25;
+      letter-spacing: -.01em;
+    }
+
+    .subtitle {
+      margin: 0 0 28px;
+      color: var(--muted);
+      font-size: .95rem;
+    }
+
+    .field { margin-bottom: 18px; }
+
+    .label-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      margin-bottom: 6px;
+    }
+
+    label { font-size: .9rem; font-weight: 600; }
+
+    a {
+      color: var(--accent);
+      font-size: .875rem;
+      text-decoration: none;
+    }
+    a:hover { text-decoration: underline; }
+
+    .input-wrap { position: relative; }
+
+    input[type="email"],
+    input[type="password"],
+    input[type="text"] {
+      width: 100%;
+      height: 46px;
+      padding: 0 14px;
+      border: 1px solid var(--border);
+      border-radius: 9px;
+      background: transparent;
+      color: var(--text);
+      font: inherit;
+      transition: border-color .15s, box-shadow .15s;
+    }
+
+    #password { padding-right: 84px; }
+
+    input:focus-visible,
+    button:focus-visible,
+    a:focus-visible {
+      outline: none;
+      border-color: var(--accent);
+      box-shadow: 0 0 0 3px var(--focus);
+    }
+    a:focus-visible { border-radius: 4px; }
+
+    input[aria-invalid="true"] { border-color: var(--error); }
+
+    .toggle {
+      position: absolute;
+      top: 50%;
+      right: 6px;
+      transform: translateY(-50%);
+      height: 34px;
+      padding: 0 10px;
+      border: 0;
+      border-radius: 6px;
+      background: transparent;
+      color: var(--muted);
+      font: inherit;
+      font-size: .85rem;
+      cursor: pointer;
+    }
+    .toggle:hover { color: var(--text); }
+
+    .field-error {
+      min-height: 1.2em;
+      margin: 4px 0 0;
+      color: var(--error);
+      font-size: .82rem;
+    }
+
+    .remember {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      margin: 2px 0 22px;
+      font-size: .9rem;
+      font-weight: 400;
+      color: var(--muted);
+      cursor: pointer;
+    }
+    .remember input {
+      width: 16px;
+      height: 16px;
+      accent-color: var(--accent);
+    }
+
+    .submit {
+      width: 100%;
+      height: 48px;
+      border: 0;
+      border-radius: 9px;
+      background: var(--accent);
+      color: var(--accent-text);
+      font: inherit;
+      font-weight: 600;
+      cursor: pointer;
+      transition: background .15s;
+    }
+    .submit:hover { background: var(--accent-hover); }
+    .submit[disabled] { opacity: .6; cursor: progress; }
+
+    .alert {
+      margin-bottom: 18px;
+      padding: 10px 12px;
+      border-radius: 8px;
+      background: var(--error-bg);
+      color: var(--error);
+      font-size: .9rem;
+    }
+    .alert[hidden] { display: none; }
+
+    .footer {
+      margin: 24px 0 0;
+      text-align: center;
+      color: var(--muted);
+      font-size: .9rem;
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      * { transition: none !important; }
+    }
+  </style>
+</head>
+<body>
+  <main class="card">
+    <div class="logo" aria-hidden="true">
+      <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+        <rect x="4" y="11" width="16" height="10" rx="2"/>
+        <path d="M8 11V7a4 4 0 0 1 8 0v4"/>
+      </svg>
+    </div>
+
+    <h1>Entrar</h1>
+    <p class="subtitle">Acesse sua conta para continuar.</p>
+
+    <!-- Erro vindo do servidor: remova o atributo hidden ao renderizar a falha.
+         Use mensagem genérica para não permitir enumeração de usuários. -->
+    <div id="form-alert" class="alert" role="alert" hidden>E-mail ou senha inválidos.</div>
+
+    <!-- Ajuste o action para o seu endpoint. Sempre POST sobre HTTPS. -->
+    <form id="login-form" action="/login" method="post" novalidate>
+      <!-- Preencha no servidor com o token anti-CSRF da sessão. -->
+      <input type="hidden" name="csrf_token" value="">
+
+      <div class="field">
+        <div class="label-row">
+          <label for="email">E-mail</label>
+        </div>
+        <input
+          type="email"
+          id="email"
+          name="email"
+          autocomplete="username"
+          inputmode="email"
+          autocapitalize="none"
+          spellcheck="false"
+          maxlength="254"
+          required
+          autofocus
+          aria-describedby="email-error">
+        <p id="email-error" class="field-error" aria-live="polite"></p>
+      </div>
+
+      <div class="field">
+        <div class="label-row">
+          <label for="password">Senha</label>
+          <a href="/recuperar-senha">Esqueci minha senha</a>
+        </div>
+        <div class="input-wrap">
+          <input
+            type="password"
+            id="password"
+            name="password"
+            autocomplete="current-password"
+            maxlength="128"
+            required
+            aria-describedby="password-error">
+          <button type="button" class="toggle" id="toggle-password" aria-controls="password" aria-pressed="false">Mostrar</button>
+        </div>
+        <p id="password-error" class="field-error" aria-live="polite"></p>
+      </div>
+
+      <label class="remember">
+        <input type="checkbox" name="remember" value="1">
+        Manter conectado neste dispositivo
+      </label>
+
+      <button type="submit" class="submit" id="submit">Entrar</button>
+    </form>
+
+    <p class="footer">Não tem conta? <a href="/cadastro">Criar conta</a></p>
+  </main>
+
+  <script>
+    (function () {
+      'use strict';
+
+      var form = document.getElementById('login-form');
+      var email = document.getElementById('email');
+      var password = document.getElementById('password');
+      var toggle = document.getElementById('toggle-password');
+      var submit = document.getElementById('submit');
+
+      function setError(input, message) {
+        document.getElementById(input.id + '-error').textContent = message;
+        if (message) {
+          input.setAttribute('aria-invalid', 'true');
+        } else {
+          input.removeAttribute('aria-invalid');
+        }
+      }
+
+      function validateEmail() {
+        if (email.validity.valueMissing) { setError(email, 'Informe seu e-mail.'); return false; }
+        if (email.validity.typeMismatch) { setError(email, 'Informe um e-mail válido.'); return false; }
+        setError(email, '');
+        return true;
+      }
+
+      function validatePassword() {
+        if (password.validity.valueMissing) { setError(password, 'Informe sua senha.'); return false; }
+        setError(password, '');
+        return true;
+      }
+
+      toggle.addEventListener('click', function () {
+        var show = password.type === 'password';
+        password.type = show ? 'text' : 'password';
+        toggle.textContent = show ? 'Ocultar' : 'Mostrar';
+        toggle.setAttribute('aria-pressed', String(show));
+      });
+
+      email.addEventListener('blur', validateEmail);
+      email.addEventListener('input', function () { if (email.hasAttribute('aria-invalid')) validateEmail(); });
+      password.addEventListener('input', function () { if (password.hasAttribute('aria-invalid')) validatePassword(); });
+
+      // Validação no cliente é só usabilidade; a autenticação e a validação
+      // real ficam no servidor.
+      form.addEventListener('submit', function (event) {
+        var emailOk = validateEmail();
+        var passwordOk = validatePassword();
+        if (!emailOk || !passwordOk) {
+          event.preventDefault();
+          (emailOk ? password : email).focus();
+          return;
+        }
+        // Garante que a senha volte a ser mascarada e evita envio duplo.
+        password.type = 'password';
+        submit.disabled = true;
+        submit.textContent = 'Entrando…';
+      });
+
+      // Reabilita o botão ao voltar pelo histórico (bfcache).
+      window.addEventListener('pageshow', function () {
+        submit.disabled = false;
+        submit.textContent = 'Entrar';
+      });
+    })();
+  </script>
+</body>
+</html>
